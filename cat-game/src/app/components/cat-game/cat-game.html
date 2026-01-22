@@ -1,0 +1,54 @@
+<!-- Podstawowy layout - dzień 2 -->
+<div class="game-wrapper">
+  <div class="game-container">
+    
+    <!-- Header -->
+    <header class="game-header">
+      <h1 class="game-title">🐱 Cat Breed Guesser</h1>
+      
+      <div class="stats-container">
+        <div class="stat-card">
+          <span class="stat-label">Score</span>
+          <span class="stat-value">{{ score }}</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Loading state -->
+    <div *ngIf="loading" class="loading-container">
+      <div class="loading-spinner"></div>
+      <p>Loading cat...</p>
+    </div>
+
+    <!-- Game content -->
+    <div *ngIf="!loading && cat" class="game-content">
+      
+      <!-- Placeholder dla zdjęcia kota -->
+      <div class="cat-image-placeholder">
+        <p>🐱 Cat photo coming tomorrow!</p>
+      </div>
+
+      <!-- Sekcja zgadywania -->
+      <div class="guess-section">
+        <h2>What's this breed?</h2>
+        <input 
+          type="text" 
+          placeholder="Type cat breed..."
+          class="guess-input"
+        />
+        <button class="btn-guess">Submit Guess</button>
+      </div>
+
+      <!-- Placeholder dla hintsów -->
+      <div class="hints-section">
+        <h3>Hints (coming soon)</h3>
+        <div class="hint-placeholder">
+          <p>🔒 Hint 1: Origin</p>
+          <p>🔒 Hint 2: Weight</p>
+          <p>🔒 Hint 3: Personality</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
